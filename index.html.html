@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Bela Haiwan Comel</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: girang, comel dan penuh semangat untuk murid Darjah 1-3
+   IDEA: dunia kedai haiwan + kad koleksi ala Pokemon, sambil belajar Sains
+   PICTURE: haiwan SVG besar yang berkelip mata & melantun di padang pelangi
+   COLOUR and TYPE: pink, mint, biru bayi, kuning, lavender; Baloo 2 + Fredoka
+   LAYOUT: satu lajur, butang besar 64px+, navigasi bawah untuk iPad & telefon */
+:root{--pink:#FF6FAE;--pink2:#FFD1E6;--mint:#22C99A;--mint2:#C9F7E8;--blue:#3FA9FF;--blue2:#D3ECFF;--yel:#FFB800;--yel2:#FFF2B8;--lav:#9B7BFF;--lav2:#E6DCFF;--ink:#4A2C6B;--ink2:#7A5A99;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{font-family:'Baloo 2','Fredoka',ui-rounded,system-ui,sans-serif;color:var(--ink);background:#BFE6FF;overflow-x:hidden;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;font-size:18px;line-height:1.3}
+input{-webkit-user-select:text;user-select:text}
+small{font-size:.72em;font-weight:600;opacity:.85}
+
+/* ---------- dunia latar ---------- */
+#world{position:fixed;inset:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,#8FD3FF 0%,#C9ECFF 40%,#FFE1F0 72%,#FFF4D6 100%)}
+#world .rb{position:absolute;left:50%;top:5%;width:min(1100px,160vw);transform:translateX(-50%);opacity:.5}
+.cloud{position:absolute;left:0;width:150px;height:46px;background:#fff;border-radius:50px;animation:drift linear infinite;filter:drop-shadow(0 6px 0 rgba(155,123,255,.12))}
+.cloud::before,.cloud::after{content:'';position:absolute;background:#fff;border-radius:50%}
+.cloud::before{width:64px;height:64px;left:22px;top:-30px}
+.cloud::after{width:48px;height:48px;left:74px;top:-20px}
+@keyframes drift{from{transform:translateX(-240px) scale(var(--s,1))}to{transform:translateX(calc(100vw + 240px)) scale(var(--s,1))}}
+.hill{position:absolute;border-radius:50%}
+.hl1{width:130vw;height:42vh;left:-35vw;bottom:-26vh;background:#8FE3A0}
+.hl2{width:120vw;height:38vh;right:-45vw;bottom:-24vh;background:#6FD889}
+.hl3{width:150vw;height:30vh;left:-25vw;bottom:-22vh;background:#A9EEB5}
+.spk{position:absolute;color:#fff;font-size:22px;animation:tw 2.4s ease-in-out infinite;text-shadow:0 0 10px #fff}
+@keyframes tw{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(35deg)}}
+.flw{position:absolute;bottom:2vh;font-size:28px;animation:sway 3s ease-in-out infinite;transform-origin:bottom}
+@keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+
+/* ---------- susun atur ---------- */
+#app{position:relative;z-index:1;max-width:920px;margin:0 auto;padding:12px 14px 120px}
+.screen{display:none}
+.screen.on{display:block;animation:popin .35s ease-out}
+@keyframes popin{from{opacity:0;transform:scale(.96) translateY(10px)}to{opacity:1;transform:none}}
+.ttl{font-family:'Fredoka','Baloo 2',sans-serif;font-weight:700;font-size:clamp(26px,5vw,38px);text-align:center;margin:10px 0 12px;line-height:1.1;text-shadow:0 3px 0 #fff}
+.ttl small{display:block;font-size:17px;color:var(--ink2);text-shadow:none}
+.card{background:rgba(255,255,255,.9);border-radius:30px;padding:16px;box-shadow:0 8px 0 rgba(155,123,255,.22),0 14px 30px rgba(74,44,107,.08);border:4px solid #fff}
+.note{background:var(--yel2);border-radius:20px;padding:10px 14px;margin:0 0 14px;font-weight:600;text-align:center;border:3px dashed #FFD45C}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:14px}
+
+/* ---------- butang ---------- */
+.btn{font-family:inherit;font-weight:800;border:0;border-radius:24px;min-height:64px;padding:10px 22px;font-size:22px;line-height:1.1;color:#fff;cursor:pointer;box-shadow:0 7px 0 rgba(0,0,0,.16),inset 0 -5px 0 rgba(0,0,0,.08),inset 0 4px 0 rgba(255,255,255,.35);transition:transform .08s,box-shadow .08s;text-shadow:0 2px 0 rgba(0,0,0,.12);touch-action:manipulation}
+.btn:active:not(:disabled){transform:translateY(5px);box-shadow:0 2px 0 rgba(0,0,0,.16),inset 0 -3px 0 rgba(0,0,0,.08)}
+.btn small{display:block;font-size:14px;font-weight:600;opacity:.95}
+.btn:disabled{filter:grayscale(.7);opacity:.6;cursor:default}
+.btn:focus-visible,.chip:focus-visible,.pill:focus-visible,.qbtn:focus-visible,.foodbtn:focus-visible,#nav button:focus-visible{outline:4px solid var(--lav);outline-offset:3px}
+.b-pink{background:var(--pink)}.b-mint{background:var(--mint)}.b-blue{background:var(--blue)}.b-yel{background:var(--yel)}.b-lav{background:var(--lav)}.b-orange{background:#FF8A4C}
+.b-ghost{background:#fff;color:var(--ink);text-shadow:none;box-shadow:0 6px 0 var(--lav2)}
+.wide{width:100%;margin-top:14px}
+.sm{min-height:60px;font-size:18px;padding:8px 16px;border-radius:20px}
+.rainbow{background:linear-gradient(90deg,#FF6FAE,#FFB443,#FFD84D,#2FD3A4,#3FA9FF,#9B7BFF,#FF6FAE);background-size:300% 100%;animation:rbw 3s linear infinite}
+@keyframes rbw{to{background-position:300% 0}}
+.big{font-size:clamp(28px,6vw,40px);padding:16px 44px;min-height:84px;border-radius:40px;animation:rbw 3s linear infinite,pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+
+/* ---------- bar atas ---------- */
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.who{flex:1 1 140px;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:4px 16px 4px 6px;font-weight:800;font-size:20px;box-shadow:0 5px 0 var(--lav2);min-height:56px;overflow:hidden;white-space:nowrap}
+.who span{font-size:36px}
+.pill{font-family:inherit;border:0;background:#fff;border-radius:999px;padding:6px 16px;min-height:56px;min-width:56px;font-weight:800;font-size:21px;box-shadow:0 5px 0 var(--lav2);display:flex;align-items:center;gap:6px;justify-content:center;color:var(--ink);white-space:nowrap;cursor:pointer}
+.chips{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}
+.chip{flex:1 1 150px;position:relative;font-family:inherit;font-weight:800;font-size:19px;border:0;border-radius:22px;min-height:60px;color:var(--ink);cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.1)}
+.c-yel{background:var(--yel2)}.c-mint{background:var(--mint2)}
+.dot{position:absolute;top:-6px;right:-4px;width:22px;height:22px;border-radius:50%;background:#FF4D6D;border:3px solid #fff;animation:pulse 1s infinite}
+
+/* ---------- kad haiwan utama ---------- */
+.petcard{background:linear-gradient(180deg,rgba(255,255,255,.95),var(--pc));padding-bottom:10px}
+.pname{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.nm{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(24px,4.6vw,32px)}
+.nm small{color:var(--ink2)}
+.lvl{background:linear-gradient(90deg,var(--yel),#FF8A4C);color:#fff;border-radius:999px;padding:4px 14px;font-weight:800;font-size:19px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.xp{position:relative;height:22px;border-radius:12px;background:var(--lav2);margin:8px 0 10px;overflow:hidden}
+.xp i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--lav),#C47BFF);border-radius:12px;transition:width .6s}
+.xp span{position:relative;display:block;text-align:center;font-size:14px;font-weight:800;line-height:22px;color:var(--ink)}
+.bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bar b{display:flex;gap:4px;align-items:center;font-size:16px;white-space:nowrap;overflow:hidden}
+.bar b small{font-size:12px}
+.track{height:20px;border-radius:12px;background:#fff;border:3px solid #fff;box-shadow:inset 0 2px 4px rgba(74,44,107,.15);overflow:hidden}
+.track i{display:block;height:100%;border-radius:10px;transition:width .6s}
+.stage{position:relative;height:clamp(250px,44vh,360px);display:grid;place-items:end center;padding-bottom:22px}
+.petwrap{width:min(66vw,290px);transform:scale(var(--sc,1));transform-origin:50% 100%;cursor:pointer;touch-action:manipulation;position:relative;z-index:2}
+.petwrap>svg{display:block;width:100%;height:auto;animation:bounce 1.6s ease-in-out infinite;transform-origin:50% 100%;filter:drop-shadow(0 6px 0 rgba(74,44,107,.12))}
+.petwrap.wig>svg{animation:wiggle .5s}
+@keyframes bounce{0%,100%{transform:translateY(0) scale(1,1)}45%{transform:translateY(-14px) scale(.97,1.03)}90%{transform:translateY(0) scale(1.04,.96)}}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-9deg) scale(1.06)}75%{transform:rotate(9deg) scale(1.06)}}
+.eye{animation:blink 4.2s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.shadow{position:absolute;bottom:14px;width:min(46vw,200px);height:22px;border-radius:50%;background:rgba(74,44,107,.14);animation:shad 1.6s ease-in-out infinite}
+@keyframes shad{45%{transform:scaleX(.82);opacity:.7}}
+.bubble{position:absolute;top:4px;left:50%;transform:translateX(-50%);background:#fff;border-radius:22px;padding:8px 18px;font-weight:700;font-size:18px;box-shadow:0 5px 0 var(--pink2);max-width:92%;text-align:center;z-index:3;animation:float 2.6s ease-in-out infinite}
+.bubble::after{content:'';position:absolute;bottom:-12px;left:50%;margin-left:-10px;border:10px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes float{50%{transform:translateX(-50%) translateY(-5px)}}
+.arrow{position:absolute;top:50%;z-index:4;width:60px;height:60px;border-radius:50%;border:0;background:#fff;font-size:24px;color:var(--lav);box-shadow:0 5px 0 var(--lav2);cursor:pointer}
+.arrow.l{left:0}.arrow.r{right:0}
+.cute{text-align:center;font-weight:700;font-size:17px}
+.actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.act{min-height:118px;font-size:20px;padding:10px 6px}
+.act .ae{display:block;font-size:44px;line-height:1.1;margin-bottom:4px;text-shadow:none}
+.fact p{margin:6px 0 0;font-weight:600}
+.fact .en{color:var(--ink2);font-style:italic;font-weight:500}
+
+/* ---------- nav bawah ---------- */
+#nav{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:20;display:none;gap:4px;background:#fff;border-radius:30px;padding:6px;box-shadow:0 8px 0 var(--lav2),0 12px 30px rgba(74,44,107,.18);width:min(96vw,620px)}
+#nav.on{display:flex}
+#nav button{flex:1;font-family:inherit;border:0;background:transparent;border-radius:24px;min-height:66px;font-size:28px;line-height:1;cursor:pointer;color:var(--ink);font-weight:800}
+#nav button small{display:block;font-size:13px;margin-top:4px;opacity:1}
+#nav button.on{background:var(--pink2)}
+
+/* ---------- modal ---------- */
+#modal{position:fixed;inset:0;z-index:50;background:rgba(74,44,107,.5);display:none;place-items:center;padding:14px;backdrop-filter:blur(3px)}
+#modal.on{display:grid}
+#mbox{position:relative;background:#fff;border-radius:34px;padding:22px 18px 20px;width:min(560px,100%);max-height:92vh;overflow:auto;box-shadow:0 10px 0 var(--lav2);animation:boing .45s cubic-bezier(.3,1.6,.5,1);text-align:center;border:5px solid var(--pink2)}
+@keyframes boing{from{transform:scale(.6);opacity:0}to{transform:none;opacity:1}}
+.mx{position:absolute;top:10px;right:10px;width:56px;height:56px;border-radius:50%;border:0;background:var(--pink2);font-size:24px;color:var(--ink);cursor:pointer;font-weight:800}
+.mt{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(24px,5vw,32px);padding:0 56px;line-height:1.1}
+.mt small{display:block;font-size:16px;color:var(--ink2)}
+.msub{font-weight:600;margin:8px 0 14px}
+.mpet{width:min(60vw,220px);margin:6px auto}
+.mpet svg{width:100%;animation:bounce 1.6s infinite ease-in-out}
+.btnrow{display:flex;gap:10px;margin-top:14px}.btnrow .btn{flex:1}
+.foodrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.foodbtn{position:relative;font-family:inherit;border:4px solid var(--yel2);background:#FFFBEA;border-radius:26px;min-height:150px;font-weight:800;font-size:19px;color:var(--ink);cursor:pointer;box-shadow:0 6px 0 #FFE38A;padding:8px 4px}
+.foodbtn .fe{display:block;font-size:60px;line-height:1.1;animation:bounce 1.8s infinite}
+.foodbtn small{display:block}
+.foodbtn em{position:absolute;top:6px;right:8px;font-style:normal;background:var(--mint);color:#fff;border-radius:999px;padding:0 8px;font-size:14px}
+.foodbtn:active{transform:translateY(4px)}
+.teacher{display:flex;gap:12px;align-items:flex-start;text-align:left;margin-top:8px}
+.tchar{font-size:72px;line-height:1;animation:bounce 1.6s infinite}
+.tsay{background:var(--blue2);border-radius:24px;padding:12px 16px;flex:1}
+.tsay p{margin:6px 0 0;font-weight:600}.tsay .en{font-style:italic;color:var(--ink2);font-weight:500}
+.lvbig{font-family:'Fredoka',sans-serif;font-size:clamp(34px,8vw,52px);font-weight:700;background:linear-gradient(90deg,#FF6FAE,#FFB443,#9B7BFF);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.05}
+
+/* ---------- permainan kecil ---------- */
+.gbar{display:flex;justify-content:space-between;gap:8px;font-weight:800;font-size:22px;margin:8px 4px}
+.playarea{position:relative;height:min(52vh,360px);border-radius:26px;background:linear-gradient(#D3ECFF,#C9F7E8 70%,#9BE8A9 70%);overflow:hidden;touch-action:manipulation}
+.pa-pet{position:absolute;bottom:8px;left:50%;width:130px;transform:translateX(-50%)}
+.pa-pet svg{width:100%;animation:bounce 1s infinite}
+.toy{position:absolute;width:72px;height:72px;font-size:52px;line-height:72px;border:0;background:rgba(255,255,255,.6);border-radius:50%;cursor:pointer;animation:toyin .3s cubic-bezier(.3,1.7,.5,1),bob 1s ease-in-out .3s infinite;padding:0;touch-action:manipulation}
+.toy.got{transform:scale(1.6);opacity:0;transition:.25s}
+@keyframes toyin{from{transform:scale(0)}}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.batharea{position:relative;height:min(52vh,360px);border-radius:26px;background:repeating-linear-gradient(90deg,#E8F6FF 0 40px,#D9F0FF 40px 80px);overflow:hidden;touch-action:none}
+.batharea::after{content:'';position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(#9FD8FF,#6EC1FF);border-top:6px solid #fff}
+.bpet{position:absolute;left:50%;top:52%;width:min(64%,260px);transform:translate(-50%,-50%);pointer-events:none}
+.bpet svg{width:100%}
+.shower{position:absolute;top:4px;right:14px;font-size:54px;pointer-events:none}
+.dirt{position:absolute;width:15%;aspect-ratio:1;border-radius:46% 54% 50% 50%;background:radial-gradient(circle at 40% 40%,#B07A4F,#7A4E2D);transform:translate(-50%,-50%);z-index:2;transition:opacity .15s}
+.dirt.gone{opacity:0!important;pointer-events:none}
+.fly{position:fixed;z-index:90;pointer-events:none;font-size:30px;animation:fly .9s ease-out forwards}
+@keyframes fly{from{transform:translate(-50%,-50%) scale(.5);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.3);opacity:0}}
+
+/* ---------- roda ---------- */
+.wheelbox{position:relative;width:min(80vw,320px);aspect-ratio:1;margin:8px auto}
+.wheel{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 8px #fff,0 0 0 14px var(--yel),0 10px 0 14px #FFD45C}
+.wheel svg{width:100%;height:100%;display:block}
+.pointer{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:44px;color:#FF4D6D;z-index:3;text-shadow:0 3px 0 #fff}
+.hub{position:absolute;left:50%;top:50%;width:70px;height:70px;transform:translate(-50%,-50%);background:#fff;border-radius:50%;display:grid;place-items:center;font-size:38px;box-shadow:0 4px 0 var(--lav2)}
+.wres{font-weight:800;font-size:22px;min-height:30px;margin-top:10px;color:var(--pink)}
+
+/* ---------- misi ---------- */
+.mis{display:flex;align-items:center;gap:10px;background:#FFF7FB;border-radius:22px;padding:10px;margin:10px 0;text-align:left;border:3px solid var(--pink2)}
+.me{font-size:40px}.mi{flex:1}.mi b{display:block;font-size:19px}
+.mbar{height:14px;background:var(--lav2);border-radius:8px;overflow:hidden;margin:4px 0 2px}
+.mbar i{display:block;height:100%;background:var(--mint);border-radius:8px}
+.mdone{font-size:36px}
+
+/* ---------- kuiz ---------- */
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dots{display:flex;gap:8px}
+.dots i{width:20px;height:20px;border-radius:50%;background:#fff;border:3px solid var(--lav2)}
+.dots i.ok{background:var(--mint);border-color:var(--mint)}
+.dots i.now{background:var(--yel);border-color:#fff;transform:scale(1.25)}
+.qcard{background:#fff;border-radius:34px;padding:18px;margin:14px 0;text-align:center;box-shadow:0 8px 0 var(--lav2);border:4px solid #fff}
+.qpic{font-size:clamp(84px,18vw,120px);line-height:1.1;width:clamp(130px,28vw,180px);aspect-ratio:1;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#FFF2B8,#FFD1E6);animation:bounce 1.8s infinite ease-in-out}
+.qq{font-family:'Fredoka',sans-serif;font-weight:700;font-size:clamp(24px,5vw,34px);line-height:1.15;text-wrap:balance}
+.qen{color:var(--ink2);font-weight:600;font-size:18px}
+.tbar{height:16px;border-radius:10px;background:var(--lav2);margin:14px 0 8px;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#2FD3A4,#3FA9FF,#9B7BFF);border-radius:10px;transition:width .25s linear}
+.qmsg{font-weight:700;font-size:20px;min-height:30px}
+.qmsg p{margin:6px 0 0;font-weight:600;font-size:18px}
+.good{font-family:'Fredoka',sans-serif;font-size:clamp(32px,7vw,46px);color:var(--pink);display:block;animation:boing .5s cubic-bezier(.3,1.6,.5,1)}
+.qopts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.qbtn{font-family:inherit;border:0;border-radius:28px;background:#fff;min-height:150px;font-weight:800;font-size:clamp(17px,3vw,22px);color:var(--ink);cursor:pointer;box-shadow:0 8px 0 var(--blue2);padding:10px 6px;line-height:1.15;transition:transform .1s;touch-action:manipulation}
+.qbtn span{display:block;font-size:54px;line-height:1.15;margin-bottom:4px}
+.qbtn:active:not(:disabled){transform:translateY(5px)}
+.qbtn.right{background:var(--mint);color:#fff;box-shadow:0 8px 0 #12A57D;animation:pulse .6s 2}
+.qbtn.wrong{background:#FFE3EA;animation:shake .4s;opacity:.55}
+.qbtn:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.shake{animation:shake .4s}
+
+/* ---------- kedai & koleksi ---------- */
+.tabs{display:flex;gap:10px;margin-bottom:12px}
+.tab{flex:1;font-family:inherit;font-weight:800;font-size:20px;min-height:60px;border:0;border-radius:22px;background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 5px 0 var(--lav2)}
+.tab.on{background:var(--lav);color:#fff;box-shadow:0 5px 0 #6E4FE0}
+.pcard,.pickcard{position:relative;background:linear-gradient(180deg,#fff 0%,var(--bg) 100%);border-radius:28px;padding:12px;text-align:center;border:5px solid var(--pc);box-shadow:0 7px 0 rgba(74,44,107,.12);font-family:inherit;color:var(--ink);display:flex;flex-direction:column;gap:4px}
+.pickcard{cursor:pointer;font-size:20px;font-weight:800}
+.pickcard:active{transform:translateY(4px)}
+.pcard.act{box-shadow:0 0 0 5px var(--yel),0 7px 0 rgba(74,44,107,.12)}
+.pc-art{width:78%;margin:0 auto}
+.pc-art svg{width:100%;display:block;animation:bounce 1.8s infinite ease-in-out}
+.pc-art.locked svg{filter:brightness(0) opacity(.18);animation:none}
+.pc-top{display:flex;justify-content:space-between;font-weight:800;font-size:14px}
+.pc-name{font-family:'Fredoka',sans-serif;font-weight:700;font-size:22px;line-height:1.1}
+.pc-name small{display:block;font-family:'Baloo 2',sans-serif;color:var(--ink2);font-size:15px}
+.pc-fact{font-size:14px;font-weight:600;background:rgba(255,255,255,.7);border-radius:14px;padding:6px 8px}
+.pc-on{font-weight:800;color:#fff;background:var(--yel);border-radius:18px;min-height:60px;display:grid;place-items:center}
+.minibars{display:grid;gap:4px;text-align:left;font-size:13px;font-weight:700}
+.minibars .track{height:12px;border-width:2px}
+.price{font-weight:800;font-size:22px}
+.free{background:var(--mint);color:#fff;border-radius:999px;padding:2px 12px;font-size:16px;align-self:center;animation:pulse 1.2s infinite}
+.fstock{font-size:56px;line-height:1.1}
+.fbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.fbtns .btn{font-size:16px;padding:6px 4px}
+
+/* ---------- album & papan ---------- */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,128px),1fr));gap:12px}
+.stk{background:#fff;border-radius:24px;padding:10px 6px;text-align:center;border:4px dashed var(--lav2);transform:rotate(var(--r,0deg))}
+.stk span{display:block;font-size:52px;line-height:1.15}
+.stk b{display:block;font-size:17px}
+.stk.on{border:4px solid #fff;background:linear-gradient(135deg,#FFF2B8,#FFD1E6,#D3ECFF);box-shadow:0 6px 0 var(--pink2)}
+.stk.on span{animation:bounce 2s infinite}
+.rank{display:flex;align-items:center;gap:10px;background:#fff;border-radius:22px;padding:10px 14px;margin:8px 0;font-weight:800;font-size:20px;box-shadow:0 5px 0 var(--lav2)}
+.rank .md{width:44px;text-align:center;font-size:28px}
+.rank .av{font-size:36px}
+.rank .rn{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rank.me{background:linear-gradient(90deg,#FFF2B8,#FFD1E6);transform:scale(1.03);box-shadow:0 5px 0 var(--pink)}
+
+/* ---------- splash & avatar ---------- */
+.splash{min-height:calc(100vh - 140px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+.logo{font-family:'Fredoka','Baloo 2',sans-serif;font-weight:700;font-size:clamp(44px,11vw,96px);line-height:1;text-wrap:balance}
+.word{display:inline-block;white-space:nowrap}
+.lt{display:inline-block;animation:jump 1.3s ease-in-out infinite;-webkit-text-stroke:3px #fff;paint-order:stroke fill;text-shadow:0 6px 0 rgba(74,44,107,.18)}
+@keyframes jump{0%,100%{transform:translateY(0)}30%{transform:translateY(-16px) rotate(-4deg)}}
+.sub{font-weight:800;font-size:clamp(22px,4.5vw,32px);background:#fff;border-radius:999px;padding:6px 24px;box-shadow:0 5px 0 var(--pink2);color:var(--lav)}
+.parade{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:min(100%,720px)}
+.pp svg{width:100%;animation:bounce 1.3s infinite ease-in-out;animation-delay:inherit}
+.welcome{font-weight:800;font-size:20px;margin:0}
+.av{text-align:center;max-width:560px;margin:0 auto}
+.bigava{font-size:110px;line-height:1.1;animation:bounce 1.6s infinite}
+.gsel{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.avs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:8px 0 14px}
+.avb{font-size:42px;width:72px;height:72px;border-radius:22px;border:4px solid transparent;background:var(--blue2);cursor:pointer}
+.avb.on{border-color:var(--pink);background:var(--pink2);transform:scale(1.1)}
+#nm{width:100%;font-family:inherit;font-size:24px;font-weight:700;text-align:center;border:4px solid var(--lav2);border-radius:22px;min-height:64px;padding:8px 14px;color:var(--ink);outline:none}
+#nm:focus{border-color:var(--lav)}
+#toast{position:fixed;left:50%;top:16px;transform:translate(-50%,-140%);z-index:95;background:#fff;border-radius:24px;padding:12px 22px;font-weight:800;font-size:20px;box-shadow:0 6px 0 var(--pink2),0 10px 30px rgba(74,44,107,.2);transition:transform .35s cubic-bezier(.3,1.6,.5,1);max-width:92vw;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+
+@media(max-width:600px){
+  body{font-size:17px}
+  .actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .act{min-height:100px}
+  .bars{grid-template-columns:1fr}
+  .bar{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:6px}
+  .qopts{grid-template-columns:1fr}
+  .qbtn{min-height:76px;display:flex;align-items:center;gap:14px;text-align:left;padding:8px 18px}
+  .qbtn span{font-size:44px;margin:0}
+  .parade{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,360px)}
+  .foodbtn{min-height:130px;font-size:16px}
+  .foodbtn .fe{font-size:48px}
+  #nav button small{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<div id="world" aria-hidden="true">
+  <svg class="rb" viewBox="0 0 1000 500"><g fill="none" stroke-width="34" stroke-linecap="round">
+    <path d="M60 480 A440 440 0 0 1 940 480" stroke="#FF8FB8"/>
+    <path d="M94 480 A406 406 0 0 1 906 480" stroke="#FFC46B"/>
+    <path d="M128 480 A372 372 0 0 1 872 480" stroke="#FFE680"/>
+    <path d="M162 480 A338 338 0 0 1 838 480" stroke="#8FEBC0"/>
+    <path d="M196 480 A304 304 0 0 1 804 480" stroke="#8FD0FF"/>
+    <path d="M230 480 A270 270 0 0 1 770 480" stroke="#C3A9FF"/></g></svg>
+  <div class="cloud" style="top:8%;animation-duration:48s;animation-delay:-10s"></div>
+  <div class="cloud" style="top:20%;--s:.7;animation-duration:62s;animation-delay:-35s"></div>
+  <div class="cloud" style="top:34%;--s:1.2;animation-duration:75s;animation-delay:-55s"></div>
+  <div class="cloud" style="top:14%;--s:.55;animation-duration:40s;animation-delay:-22s"></div>
+  <span class="spk" style="left:8%;top:12%">✦</span><span class="spk" style="left:88%;top:18%;animation-delay:.6s">✦</span>
+  <span class="spk" style="left:70%;top:42%;animation-delay:1.2s">✧</span><span class="spk" style="left:18%;top:48%;animation-delay:1.8s">✧</span>
+  <span class="spk" style="left:48%;top:8%;animation-delay:.9s">✦</span><span class="spk" style="left:93%;top:60%;animation-delay:.3s">✦</span>
+  <div class="hill hl3"></div><div class="hill hl1"></div><div class="hill hl2"></div>
+  <span class="flw" style="left:4%">🌷</span><span class="flw" style="left:22%;animation-delay:.5s">🌼</span>
+  <span class="flw" style="left:78%;animation-delay:1s">🌸</span><span class="flw" style="left:93%;animation-delay:.2s">🌻</span>
+</div>
+<canvas id="fx"></canvas>
+
+<main id="app">
+  <section class="screen" id="s-splash"></section>
+  <section class="screen" id="s-avatar"></section>
+  <section class="screen" id="s-pick"></section>
+  <section class="screen" id="s-home"></section>
+  <section class="screen" id="s-quiz"></section>
+  <section class="screen" id="s-shop"></section>
+  <section class="screen" id="s-col"></section>
+  <section class="screen" id="s-album"></section>
+  <section class="screen" id="s-board"></section>
+</main>
+
+<nav id="nav">
+  <button data-act="go" data-v="home">🏠<small>Rumah</small></button>
+  <button data-act="go" data-v="shop">🏪<small>Kedai</small></button>
+  <button data-act="go" data-v="col">🃏<small>Koleksi</small></button>
+  <button data-act="go" data-v="album">📒<small>Album</small></button>
+  <button data-act="go" data-v="board">🏆<small>Bintang</small></button>
+</nav>
+
+<div id="modal"><div id="mbox"></div></div>
+<div id="toast"></div>
+
+<script>
+{
+/* ================= DATA ================= */
+const $=s=>document.querySelector(s);
+const PETS=[
+ {id:'kucing',name:'Oyen',full:'Kucing Oyen',en:'Cat',food:'ikan',cute:5,price:150,snd:'meow',cry:'Meow meow! 🐾',color:'#FFAD5C',bg:'#FFE8D1',
+  why:'Kucing suka makan ikan 🐟 dan daging. Kucing ialah haiwan pemakan daging!',whyEn:'Cats love fish and meat. Cats are meat-eaters!',
+  fact:['Kucing tidur lebih kurang 16 jam sehari! 😴','Cats sleep about 16 hours a day!']},
+ {id:'arnab',name:'Puffy',full:'Arnab Puffy',en:'Rabbit',food:'lobak',cute:5,price:150,snd:'squeak',cry:'Squeak squeak! 🥕',color:'#F2A7C8',bg:'#FFEAF3',
+  why:'Arnab makan sayur seperti lobak 🥕 dan daun. Arnab ialah haiwan pemakan tumbuhan!',whyEn:'Rabbits eat vegetables like carrots and leaves. They are plant-eaters!',
+  fact:['Gigi arnab tumbuh sepanjang hayat!','A rabbit’s teeth never stop growing!']},
+ {id:'ayam',name:'Cute',full:'Ayam Cute',en:'Chicken',food:'jagung',cute:4,price:120,snd:'cluck',cry:'Kukuruyuk! 🌽',color:'#FFC21A',bg:'#FFF6CC',
+  why:'Ayam suka mematuk jagung 🌽 dan biji-bijian.',whyEn:'Chickens love to peck corn and grains.',
+  fact:['Ayam betina bertelur. Anak ayam keluar dari telur! 🐣','Hens lay eggs. Baby chicks hatch from eggs!']},
+ {id:'ikan',name:'Nemo',full:'Ikan Nemo',en:'Fish',food:'udang',cute:4,price:120,snd:'blub',cry:'Blub blub! 🫧',color:'#FF8A2A',bg:'#D9F1FF',
+  why:'Ikan Nemo makan haiwan kecil di dalam air seperti udang kecil 🦐.',whyEn:'Nemo fish eat tiny sea animals like tiny shrimp.',
+  fact:['Ikan bernafas di dalam air menggunakan insang.','Fish breathe underwater using gills.']},
+ {id:'anjing',name:'Bingo',full:'Anjing Bingo',en:'Dog',food:'tulang',cute:5,price:200,snd:'woof',cry:'Gong gong! 🦴',color:'#C68B59',bg:'#F7E6D3',
+  why:'Anjing suka makan daging dan suka gigit tulang 🦴.',whyEn:'Dogs eat meat and love chewing bones.',
+  fact:['Hidung anjing boleh bau jauh lebih hebat daripada hidung kita!','A dog’s nose can smell much better than ours!']},
+ {id:'burung',name:'Kiwi',full:'Burung Kiwi',en:'Bird',food:'bijirin',cute:4,price:180,snd:'chirp',cry:'Ciap ciap! 🎶',color:'#4CBF67',bg:'#E3FBE6',
+  why:'Burung suka makan biji-bijian 🌾 dan buah kecil.',whyEn:'Birds love seeds and small fruits.',
+  fact:['Burung ada bulu pelepah dan bertelur.','Birds have feathers and lay eggs.']}
+];
+const PMAP=Object.fromEntries(PETS.map(p=>[p.id,p]));
+const FOODS={
+ ikan:{e:'🐟',n:'Ikan',en:'Fish'},lobak:{e:'🥕',n:'Lobak',en:'Carrot'},jagung:{e:'🌽',n:'Jagung',en:'Corn'},
+ udang:{e:'🦐',n:'Udang Kecil',en:'Tiny Shrimp'},tulang:{e:'🦴',n:'Tulang',en:'Bone'},bijirin:{e:'🌾',n:'Bijirin',en:'Seeds'},
+ gula:{e:'🍭',n:'Gula-gula',en:'Candy',junk:1},coklat:{e:'🍫',n:'Coklat',en:'Chocolate',junk:1}
+};
+const FOOD_IDS=['ikan','lobak','jagung','udang','tulang','bijirin'];
+const LEVELS=[{n:'Baby',e:'🍼',xp:0,sc:.8},{n:'Junior',e:'🎒',xp:100,sc:.9},{n:'Superstar',e:'🌟',xp:250,sc:1},{n:'Legend',e:'👑',xp:500,sc:1.1}];
+const STK={kucing:['🐱','Kucing','Cat'],arnab:['🐰','Arnab','Rabbit'],ayam:['🐔','Ayam','Chicken'],ikan:['🐠','Ikan','Fish'],anjing:['🐶','Anjing','Dog'],burung:['🐦','Burung','Bird'],
+ lembu:['🐄','Lembu','Cow'],monyet:['🐒','Monyet','Monkey'],panda:['🐼','Panda','Panda'],harimau:['🐯','Harimau','Tiger'],gajah:['🐘','Gajah','Elephant'],katak:['🐸','Katak','Frog'],
+ lebah:['🐝','Lebah','Bee'],kuda:['🐴','Kuda','Horse'],paus:['🐳','Ikan Paus','Whale'],itik:['🦆','Itik','Duck'],kura:['🐢','Kura-kura','Turtle']};
+/* [gambar, 'soalan BM|English', [[emoji,jawapan]x3 (index 0 betul)], penerangan, sticker] */
+const QS=[
+ ['🐱','Kucing suka makan apa?|What does a cat eat?',[['🐟','Ikan (Fish)'],['🥕','Lobak (Carrot)'],['🍭','Gula-gula (Candy)']],'Kucing ialah pemakan daging. Ia suka makan ikan!','kucing'],
+ ['🐰','Arnab suka makan apa?|What does a rabbit eat?',[['🥕','Lobak merah (Carrot)'],['🦴','Tulang (Bone)'],['🍔','Burger']],'Arnab makan sayur dan daun. Arnab pemakan tumbuhan!','arnab'],
+ ['🐄','Lembu makan apa?|What does a cow eat?',[['🌿','Rumput (Grass)'],['🐟','Ikan (Fish)'],['🍩','Donut']],'Lembu makan rumput setiap hari.','lembu'],
+ ['🐒','Monyet suka makan buah apa?|Which fruit do monkeys love?',[['🍌','Pisang (Banana)'],['🌶️','Cili (Chili)'],['🧅','Bawang (Onion)']],'Monyet suka makan buah-buahan seperti pisang!','monyet'],
+ ['🐼','Panda suka makan apa?|What does a panda eat?',[['🎋','Buluh (Bamboo)'],['🧀','Keju (Cheese)'],['🍗','Ayam goreng (Fried chicken)']],'Panda makan buluh hampir sepanjang hari!','panda'],
+ ['🐔','Ayam suka makan apa?|What does a chicken eat?',[['🌽','Jagung (Corn)'],['🍫','Coklat (Chocolate)'],['🥩','Stik (Steak)']],'Ayam suka mematuk jagung dan biji-bijian.','ayam'],
+ ['🐯','Harimau makan apa?|What does a tiger eat?',[['🍖','Daging (Meat)'],['🥬','Sayur (Vegetables)'],['🍉','Tembikai (Watermelon)']],'Harimau ialah haiwan pemakan daging.','harimau'],
+ ['🐠','Ikan hidup di mana?|Where do fish live?',[['🌊','Dalam air (Water)'],['🌳','Atas pokok (Tree)'],['🏜️','Padang pasir (Desert)']],'Ikan hidup di dalam air dan bernafas guna insang.','ikan'],
+ ['🐦','Burung terbang di mana?|Where do birds fly?',[['☁️','Udara (Air)'],['🌊','Dalam laut (Sea)'],['🕳️','Bawah tanah (Underground)']],'Burung ada sayap untuk terbang di udara.','burung'],
+ ['🐘','Gajah hidup di mana?|Where do elephants live?',[['🌳','Darat (Land)'],['🌊','Dalam air (Water)'],['☁️','Udara (Air)']],'Gajah hidup di darat, di dalam hutan.','gajah'],
+ ['🐸','Katak boleh hidup di mana?|Where can frogs live?',[['💧','Darat dan air (Land & water)'],['☁️','Udara sahaja (Air only)'],['❄️','Dalam ais (In ice)']],'Katak boleh hidup di darat dan di dalam air. Hebat kan!','katak'],
+ ['🐝','Lebah tinggal di mana?|Where do bees live?',[['🍯','Sarang lebah (Hive)'],['🛖','Kandang (Stable)'],['🌊','Kolam (Pond)']],'Lebah tinggal di sarang dan buat madu.','lebah'],
+ ['🐴','Kuda yang dibela tinggal di mana?|Where does a pet horse live?',[['🛖','Kandang kuda (Stable)'],['🍯','Sarang (Hive)'],['🌊','Laut (Sea)']],'Kuda yang dibela tinggal di kandang kuda.','kuda'],
+ ['🐳','Ikan paus hidup di mana?|Where do whales live?',[['🌊','Laut (Sea)'],['🌳','Hutan (Forest)'],['🏔️','Gunung (Mountain)']],'Ikan paus hidup di laut. Ia haiwan yang sangat besar!','paus'],
+ ['🐱','Kucing berbunyi bagaimana?|What sound does a cat make?',[['🔊','Meow meow'],['🔊','Moo moo'],['🔊','Kuek kuek']],'Kucing berbunyi "meow meow"!','kucing'],
+ ['🐶','Anjing berbunyi bagaimana?|What sound does a dog make?',[['🔊','Gong gong (Woof)'],['🔊','Meow meow'],['🔊','Ciap ciap (Tweet)']],'Anjing menyalak "gong gong"!','anjing'],
+ ['🐄','Lembu berbunyi bagaimana?|What sound does a cow make?',[['🔊','Moo moo'],['🔊','Kukuruyuk'],['🔊','Gong gong']],'Lembu berbunyi "moo moo"!','lembu'],
+ ['🐓','Ayam jantan berbunyi bagaimana?|What sound does a rooster make?',[['🔊','Kukuruyuk'],['🔊','Moo moo'],['🔊','Meow meow']],'Ayam jantan berkokok "kukuruyuk" pada waktu pagi!','ayam'],
+ ['🦆','Itik berbunyi bagaimana?|What sound does a duck make?',[['🔊','Kuek kuek (Quack)'],['🔊','Ngauman (Roar)'],['🔊','Moo moo']],'Itik berbunyi "kuek kuek"!','itik'],
+ ['🐦','Burung guna apa untuk terbang?|What do birds use to fly?',[['🪶','Sayap (Wings)'],['🦶','Kaki (Legs)'],['👃','Hidung (Nose)']],'Burung kepak sayap untuk terbang tinggi!','burung'],
+ ['🐠','Ikan guna apa untuk berenang?|What do fish use to swim?',[['🐟','Sirip (Fins)'],['🦵','Kaki (Legs)'],['🪶','Bulu (Feathers)']],'Ikan gerakkan sirip dan ekor untuk berenang.','ikan'],
+ ['🐘','Hidung gajah yang panjang dipanggil?|An elephant’s long nose is called?',[['🐘','Belalai (Trunk)'],['🦷','Gading (Tusk)'],['👂','Telinga (Ear)']],'Gajah guna belalai untuk ambil makanan dan minum air.','gajah'],
+ ['🐰','Telinga arnab bagaimana?|What are a rabbit’s ears like?',[['📏','Panjang (Long)'],['🔹','Sangat kecil (Tiny)'],['🚫','Tiada telinga (None)']],'Arnab ada telinga yang panjang untuk dengar bunyi.','arnab'],
+ ['🐢','Apa yang ada di belakang kura-kura?|What is on a turtle’s back?',[['🛡️','Cangkerang (Shell)'],['🪶','Sayap (Wings)'],['🎒','Beg (Bag)']],'Cangkerang yang keras melindungi badan kura-kura.','kura'],
+ ['🐱','Anak kucing dalam English ialah?|Baby cat in English is?',[['🔤','Kitten'],['🔤','Puppy'],['🔤','Chick']],'Anak kucing = Kitten!','kucing'],
+ ['🐶','Anak anjing dalam English ialah?|Baby dog in English is?',[['🔤','Puppy'],['🔤','Kitten'],['🔤','Tadpole']],'Anak anjing = Puppy!','anjing'],
+ ['🐔','Anak ayam dalam English ialah?|Baby chicken in English is?',[['🐣','Chick'],['🔤','Puppy'],['🔤','Kitten']],'Anak ayam = Chick!','ayam'],
+ ['🐸','Anak katak dipanggil apa?|A baby frog is called?',[['🫧','Berudu (Tadpole)'],['🐣','Anak ayam (Chick)'],['🐶','Anak anjing (Puppy)']],'Telur katak menetas jadi berudu, kemudian berudu membesar jadi katak!','katak'],
+ ['🐰','"Arnab" dalam English ialah?|"Arnab" in English is?',[['🔤','Rabbit'],['🔤','Cat'],['🔤','Bird']],'Arnab = Rabbit!','arnab'],
+ ['🐦','"Bird" dalam Bahasa Melayu ialah?|"Bird" in Malay is?',[['🔤','Burung'],['🔤','Ikan'],['🔤','Ayam']],'Bird = Burung!','burung']
+];
+const AVATARS={boy:['👦','👦🏻','👦🏽','👦🏾','🧒🏽'],girl:['👧','👧🏻','👧🏽','👧🏾','🧕','🧕🏽']};
+const BOTS=[['Aisyah','👧🏽',60],['Mei Ling','👧🏻',42],['Siti','🧕',28],['Danial','👦🏽',19],['Aiman','👦',12],['Ravi','👦🏾',8]];
+const MISSIONS=[{k:'bath',t:'Mandikan haiwan 2 kali',en:'Bathe your pets 2 times',n:2,e:'🛁'},{k:'feed',t:'Bagi makan 3 kali',en:'Feed your pets 3 times',n:3,e:'🍽️'},{k:'quiz',t:'Jawab 5 kuiz betul',en:'Answer 5 quiz questions right',n:5,e:'🧠'}];
+const addFood=n=>{FOOD_IDS.forEach(k=>S.food[k]=(S.food[k]||0)+n)};
+const WHEEL=[
+ {l:'20',e:'🪙',c:'#FF6FAE',f:()=>{S.coins+=20;return '+20 syiling 🪙'}},
+ {l:'+2',e:'🍱',c:'#FFB800',f:()=>{addFood(2);return 'Semua makanan +2 🍱'}},
+ {l:'50',e:'🪙',c:'#22C99A',f:()=>{S.coins+=50;return '+50 syiling 🪙'}},
+ {l:'+3',e:'⭐',c:'#3FA9FF',f:()=>{S.stars+=3;return '+3 Bintang Pandai ⭐'}},
+ {l:'10',e:'🪙',c:'#9B7BFF',f:()=>{S.coins+=10;return '+10 syiling 🪙'}},
+ {l:'100',e:'💰',c:'#FF8A4C',f:()=>{S.coins+=100;return 'JACKPOT! +100 syiling 💰'}},
+ {l:'+1',e:'🥕',c:'#35C4D8',f:()=>{addFood(1);return 'Semua makanan +1 🥕'}},
+ {l:'30',e:'🪙',c:'#E87BD0',f:()=>{S.coins+=30;return '+30 syiling 🪙'}}
+];
+const CHEER=['Hai! Jom main dengan saya! 💕','Saya gembira hari ini! 🌈','Awak kawan terbaik saya! 💖','Jom belajar Sains! 🔬','Tekan saya! Hehe 😆'];
+
+/* ================= KEADAAN & SIMPAN ================= */
+const KEY='belaHaiwanComel_v1';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const fresh=()=>({player:null,coins:100,stars:0,pets:[],active:null,food:{ikan:4,lobak:4,jagung:4,udang:4,tulang:4,bijirin:4},stickers:[],m:{date:today(),feed:0,bath:0,quiz:0,claimed:[]},spin:'',rot:0,sound:true});
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.coins!=null?s:null}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let S=load();
+let soundOn=S?S.sound!==false:true;
+const clamp=v=>Math.max(0,Math.min(100,Math.round(v)));
+const rand=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rand(a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lvlOf=xp=>{let i=0;LEVELS.forEach((l,j)=>{if(xp>=l.xp)i=j});return i};
+const cur=()=>S.pets.find(p=>p.id===S.active)||S.pets[0];
+const newPet=id=>({id,xp:0,hunger:70,happy:75,health:85,clean:70,t:Date.now()});
+const slotCount=()=>Math.min(6,1+S.pets.reduce((a,p)=>a+lvlOf(p.xp),0));
+const spinReady=()=>S.spin!==today();
+const claimable=()=>MISSIONS.some(m=>S.m[m.k]>=m.n&&!S.m.claimed.includes(m.k));
+function ensureDay(){if(S&&S.m.date!==today())S.m={date:today(),feed:0,bath:0,quiz:0,claimed:[]}}
+function tick(p){
+  const now=Date.now(),mins=Math.min(600,(now-p.t)/60000);
+  if(mins<.2)return;
+  p.hunger=Math.max(10,p.hunger-mins/2.5);p.happy=Math.max(10,p.happy-mins/3.5);p.clean=Math.max(10,p.clean-mins/3);
+  if(p.hunger<30||p.clean<30)p.health=Math.max(15,p.health-mins/4);else p.health=Math.min(100,p.health+mins/10);
+  p.t=now;
+}
+function sticker(tag){if(STK[tag]&&!S.stickers.includes(tag)){S.stickers.push(tag);setTimeout(()=>toast(`🎉 Sticker baru: ${STK[tag][0]} ${STK[tag][1]}!`),900)}}
+
+/* ================= BUNYI (Web Audio) ================= */
+let AC=null;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,d=.15,type='sine',v=.18,t0=0,f2=null){
+  if(!soundOn)return;const a=ac();if(!a)return;
+  const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;
+  o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.05);
+}
+const SFX={
+  pop:()=>tone(500,.09,'sine',.22,0,1100),
+  ding:()=>{tone(1318,.25,'triangle',.18);tone(1760,.4,'triangle',.14,.09)},
+  coin:()=>{tone(988,.08,'square',.07);tone(1319,.28,'square',.07,.08)},
+  yay:()=>[523,659,784,1047,1319].forEach((f,i)=>tone(f,.24,'triangle',.18,i*.08)),
+  sad:()=>{tone(440,.35,'sine',.14,0,300)},
+  soft:()=>{tone(330,.18,'triangle',.1,0,260)},
+  meow:()=>{tone(650,.18,'triangle',.2,0,1000);tone(1000,.32,'triangle',.18,.17,520)},
+  woof:()=>{tone(260,.12,'square',.11,0,140);tone(270,.12,'square',.11,.18,140)},
+  chirp:()=>[0,.12,.24].forEach(d=>tone(2200,.08,'sine',.15,d,3200)),
+  cluck:()=>{tone(600,.07,'square',.09,0,350);tone(650,.07,'square',.09,.12,380);tone(700,.16,'square',.09,.24,400)},
+  blub:()=>[0,.1,.2].forEach((d,i)=>tone(300+i*150,.1,'sine',.2,d,900+i*200)),
+  squeak:()=>{tone(1400,.08,'sine',.15,0,1900);tone(1500,.1,'sine',.15,.1,2000)},
+  bubble:()=>tone(400+rand(400),.07,'sine',.12,0,1400),
+  tick:t=>tone(1200,.03,'square',.05,t)
+};
+
+/* ================= KESAN VISUAL ================= */
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],raf=0;
+const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function fit(){const r=window.devicePixelRatio||1;cv.width=innerWidth*r;cv.height=innerHeight*r;cx.setTransform(r,0,0,r,0,0)}
+addEventListener('resize',fit);fit();
+function confetti(n=130){
+  if(RM)n=25;const cols=['#FF6FAE','#FFB800','#22C99A','#3FA9FF','#9B7BFF','#FFE15A'];
+  for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*innerWidth*.4,y:innerHeight*.4,vx:(Math.random()-.5)*16,vy:-Math.random()*15-5,r:Math.random()*6.3,vr:(Math.random()-.5)*.3,c:pick(cols),s:7+Math.random()*8,t:Math.random()<.2?pick(['💖','⭐','✨','🌟','💕']):null,life:0});
+  if(!raf)raf=requestAnimationFrame(step);
+}
+function step(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  for(const p of parts){p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life++;
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);
+    if(p.t){cx.font=(p.s*2.4)+'px serif';cx.fillText(p.t,0,0)}else{cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2)}
+    cx.restore()}
+  parts=parts.filter(p=>p.y<innerHeight+40&&p.life<240);
+  raf=parts.length?requestAnimationFrame(step):0;if(!raf)cx.clearRect(0,0,innerWidth,innerHeight);
+}
+function burstAt(x,y,arr,n=6){
+  for(let i=0;i<n;i++){const s=document.createElement('span');s.className='fly';s.textContent=pick(arr);
+    const a=Math.random()*6.28,d=50+Math.random()*80;s.style.left=x+'px';s.style.top=y+'px';
+    s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',(Math.sin(a)*d-40)+'px');
+    document.body.appendChild(s);setTimeout(()=>s.remove(),950)}
+}
+let toastT=0;
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2400)}
+
+/* ================= HAIWAN SVG ================= */
+function petSVG(id,mood='happy'){
+  const o='#3A2250';let b='';
+  if(id==='kucing')b=`<path d="M42 84 L50 18 L94 56Z" fill="#FF9A3C"/><path d="M158 84 L150 18 L106 56Z" fill="#FF9A3C"/><path d="M55 72 L58 36 L82 57Z" fill="#FFC1D9"/><path d="M145 72 L142 36 L118 57Z" fill="#FFC1D9"/><circle cx="100" cy="112" r="68" fill="#FFAD5C"/><path d="M100 48 v16 M86 52 l4 13 M114 52 l-4 13" stroke="#EC7F22" stroke-width="6" stroke-linecap="round"/><ellipse cx="100" cy="136" rx="28" ry="19" fill="#FFE6CC"/><path d="M93 124 h14 l-7 8z" fill="#FF6FA0"/><path d="M66 132 l-32 -6 M66 140 l-30 4 M134 132 l32 -6 M134 140 l30 4" stroke="${o}" stroke-width="3" stroke-linecap="round" opacity=".5"/>`;
+  if(id==='arnab')b=`<ellipse cx="72" cy="46" rx="18" ry="46" fill="#fff" stroke="#F2C2D8" stroke-width="4" transform="rotate(-10 72 46)"/><ellipse cx="72" cy="48" rx="8" ry="32" fill="#FFC1D9" transform="rotate(-10 72 48)"/><ellipse cx="128" cy="46" rx="18" ry="46" fill="#fff" stroke="#F2C2D8" stroke-width="4" transform="rotate(10 128 46)"/><ellipse cx="128" cy="48" rx="8" ry="32" fill="#FFC1D9" transform="rotate(10 128 48)"/><circle cx="100" cy="116" r="66" fill="#fff" stroke="#F2C2D8" stroke-width="4"/><ellipse cx="100" cy="128" rx="7" ry="5" fill="#FF8FB8"/>`;
+  if(id==='ayam')b=`<circle cx="82" cy="54" r="15" fill="#FF5A6E"/><circle cx="100" cy="44" r="17" fill="#FF5A6E"/><circle cx="118" cy="54" r="15" fill="#FF5A6E"/><ellipse cx="34" cy="128" rx="18" ry="28" fill="#FFC21A" transform="rotate(25 34 128)"/><ellipse cx="166" cy="128" rx="18" ry="28" fill="#FFC21A" transform="rotate(-25 166 128)"/><circle cx="100" cy="116" r="66" fill="#FFE15A"/><path d="M86 122 L114 122 L100 140Z" fill="#FF9F1C"/><ellipse cx="100" cy="148" rx="7" ry="10" fill="#FF5A6E"/>`;
+  if(id==='ikan')b=`<path d="M150 112 L196 72 Q186 112 196 152Z" fill="#FF8A2A" stroke="${o}" stroke-width="3" stroke-linejoin="round"/><path d="M74 60 Q104 22 136 62Z" fill="#FF8A2A" stroke="${o}" stroke-width="3"/><ellipse cx="100" cy="112" rx="74" ry="58" fill="#FF9A3D" stroke="${o}" stroke-width="3"/><ellipse cx="50" cy="112" rx="8" ry="38" fill="#fff" stroke="${o}" stroke-width="2.5"/><ellipse cx="146" cy="112" rx="9" ry="42" fill="#fff" stroke="${o}" stroke-width="2.5"/><path d="M96 168 Q110 186 124 166Z" fill="#FF8A2A" stroke="${o}" stroke-width="3"/>`;
+  if(id==='anjing')b=`<circle cx="100" cy="112" r="66" fill="#E0A96D"/><ellipse cx="40" cy="104" rx="22" ry="44" fill="#8A5A3B" transform="rotate(20 40 104)"/><ellipse cx="160" cy="104" rx="22" ry="44" fill="#8A5A3B" transform="rotate(-20 160 104)"/><ellipse cx="124" cy="100" rx="24" ry="22" fill="#F7DDBB"/><ellipse cx="100" cy="138" rx="30" ry="21" fill="#F7DDBB"/><ellipse cx="100" cy="126" rx="11" ry="8" fill="${o}"/>`+(mood==='happy'?`<path d="M93 146 Q100 166 107 146Z" fill="#FF7A9C"/>`:'');
+  if(id==='burung')b=`<path d="M98 50 Q88 24 102 16 Q98 34 112 44Z" fill="#3FAE58"/><ellipse cx="34" cy="126" rx="18" ry="32" fill="#4CBF67" transform="rotate(25 34 126)"/><ellipse cx="166" cy="126" rx="18" ry="32" fill="#4CBF67" transform="rotate(-25 166 126)"/><circle cx="100" cy="114" r="66" fill="#8BE09A"/><ellipse cx="100" cy="152" rx="40" ry="24" fill="#E8FFD9"/><path d="M90 120 L110 120 L100 134Z" fill="#FFB020"/>`;
+  const beak=id==='ayam'||id==='burung';
+  const eyes=[78,122].map(x=>`<g class="eye"><circle cx="${x}" cy="102" r="14" fill="${o}"/><circle cx="${x-5}" cy="97" r="5.5" fill="#fff"/><circle cx="${x+5}" cy="107" r="2.6" fill="#fff"/></g>`).join('');
+  const blush=`<ellipse cx="60" cy="124" rx="11" ry="7" fill="#FF7FB0" opacity=".55"/><ellipse cx="140" cy="124" rx="11" ry="7" fill="#FF7FB0" opacity=".55"/>`;
+  let m='';
+  if(!beak){
+    if(mood==='sad')m=`<path d="M90 148 Q100 138 110 148" stroke="${o}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+    else if(mood==='eat')m=`<ellipse cx="100" cy="144" rx="8" ry="9" fill="${o}"/>`;
+    else m=`<path d="M88 139 Q94 147 100 140 Q106 147 112 139" stroke="${o}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  }
+  const sad=mood==='sad'?`<path d="M62 82 l20 8 M138 82 l-20 8" stroke="${o}" stroke-width="4" stroke-linecap="round"/><path d="M68 118 q-6 10 0 14 q6 -4 0 -14z" fill="#5BB8FF"/>`:'';
+  const yum=mood==='eat'?`<text x="150" y="60" font-size="30">😋</text>`:'';
+  return `<svg viewBox="0 0 200 200" role="img" aria-label="${PMAP[id].full}">${b}${eyes}${blush}${m}${sad}${yum}</svg>`;
+}
+const moodOf=p=>Math.min(p.hunger,p.happy,p.health)<30?'sad':'happy';
+function speech(p){
+  if(p.hunger<35)return 'Saya lapar... 🍽️ <small>(I’m hungry)</small>';
+  if(p.clean<35)return 'Saya kotor, nak mandi! 🛁 <small>(Bath please)</small>';
+  if(p.happy<35)return 'Jom main dengan saya! ⚽ <small>(Let’s play)</small>';
+  if(p.health<40)return 'Saya kurang sihat... 🤒 <small>(Feed & bathe me)</small>';
+  return pick(CHEER);
+}
+
+/* ================= MODAL ================= */
+let mQueue=[],mClose=null;
+function openModal(html,opts={}){
+  if($('#modal').classList.contains('on')&&!opts.force){mQueue.push([html,opts]);return}
+  $('#mbox').innerHTML=(opts.noX?'':'<button class="mx" data-act="close" aria-label="Tutup">✖</button>')+html;
+  mClose=opts.onClose||null;$('#modal').classList.add('on');
+}
+function setModal(html,noX){$('#mbox').innerHTML=(noX?'':'<button class="mx" data-act="close" aria-label="Tutup">✖</button>')+html}
+function closeModal(){
+  $('#modal').classList.remove('on');const f=mClose;mClose=null;if(f)f();
+  if(mQueue.length){const [h,o]=mQueue.shift();setTimeout(()=>openModal(h,o),150)}
+  else refresh();
+}
+
+/* ================= NAVIGASI ================= */
+let curScreen='splash';
+const NAVS=['home','shop','col','album','board'];
+const R={};
+function go(s){
+  if(curScreen==='quiz'&&s!=='quiz')clearInterval(Q.timer);
+  ensureDay();curScreen=s;
+  document.querySelectorAll('.screen').forEach(e=>e.classList.remove('on'));
+  $('#s-'+s).classList.add('on');R[s]();
+  $('#nav').classList.toggle('on',NAVS.includes(s));
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===s));
+  scrollTo({top:0,behavior:'smooth'});
+}
+function refresh(){if(S&&S.player&&NAVS.includes(curScreen))R[curScreen]()}
+const topbar=()=>`<div class="top"><div class="who"><span>${S.player.avatar}</span>${esc(S.player.name)}</div><div class="pill">🪙 <b>${S.coins}</b></div><div class="pill">⭐ <b>${S.stars}</b></div><button class="pill" data-act="sound" aria-label="Bunyi">${soundOn?'🔊':'🔇'}</button></div>`;
+
+/* ---------- SPLASH ---------- */
+R.splash=()=>{
+  const cols=['#FF6FAE','#FFB800','#22C99A','#3FA9FF','#9B7BFF'];let k=0;
+  const logo='BELA HAIWAN COMEL'.split(' ').map(w=>`<span class="word">${[...w].map(c=>`<span class="lt" style="color:${cols[k%5]};animation-delay:${(k++)*.08}s">${c}</span>`).join('')}</span>`).join(' ');
+  $('#s-splash').innerHTML=`<div class="splash"><div class="logo">${logo}</div><div class="sub">🔬 Sains Adventure ✨</div>
+  <div class="parade">${PETS.map((p,i)=>`<div class="pp" style="animation-delay:${i*.15}s">${petSVG(p.id)}</div>`).join('')}</div>
+  <button class="btn rainbow big" data-act="start">▶ MULA MAIN<small>Start playing!</small></button>
+  ${S&&S.player?`<p class="welcome">Selamat kembali, ${esc(S.player.name)}! 👋</p><button class="btn b-ghost sm" data-act="newgame">🔄 Main Baru <small>(New game)</small></button>`:''}</div>`;
+};
+
+/* ---------- AVATAR ---------- */
+const AV={g:'girl',a:'👧',name:''};
+R.avatar=()=>{
+  $('#s-avatar').innerHTML=`<div class="ttl">Siapa nama awak? 😊<small>Choose your character & name</small></div>
+  <div class="card av"><div class="bigava">${AV.a}</div>
+  <div class="gsel"><button class="btn ${AV.g==='boy'?'b-blue':'b-ghost'}" data-act="gender" data-v="boy">👦 Lelaki<small>Boy</small></button><button class="btn ${AV.g==='girl'?'b-pink':'b-ghost'}" data-act="gender" data-v="girl">👧 Perempuan<small>Girl</small></button></div>
+  <div class="avs">${AVATARS[AV.g].map(a=>`<button class="avb ${a===AV.a?'on':''}" data-act="ava" data-v="${a}">${a}</button>`).join('')}</div>
+  <input id="nm" maxlength="12" autocomplete="off" placeholder="Tulis nama awak ✏️" value="${esc(AV.name)}">
+  <button class="btn rainbow wide" data-act="avaNext">Seterusnya ➜<small>Next</small></button></div>`;
+};
+
+/* ---------- PILIH HAIWAN ---------- */
+R.pick=()=>{
+  $('#s-pick').innerHTML=`<div class="ttl">Pilih haiwan pertama awak! 🎁<small>Choose your first pet — it’s FREE!</small></div>
+  <div class="grid">${PETS.map(p=>`<button class="pickcard" data-act="adoptAsk" data-v="${p.id}" style="--bg:${p.bg};--pc:${p.color}"><div class="pc-art">${petSVG(p.id)}</div><span>${p.full}</span><small>${p.en}</small><span>${'💖'.repeat(p.cute)}</span><span class="free">PERCUMA!</span></button>`).join('')}</div>`;
+};
+
+/* ---------- RUMAH ---------- */
+const bar=(id,e,ms,en,v,c)=>`<div class="bar"><b>${e} ${ms} <small>(${en})</small></b><div class="track"><i id="${id}" style="width:${v}%;background:${c}"></i></div></div>`;
+let lastMood='';
+R.home=()=>{
+  const p=cur(),P=PMAP[p.id],L=lvlOf(p.xp),Lv=LEVELS[L],nx=LEVELS[L+1];
+  const prog=nx?Math.round((p.xp-Lv.xp)/(nx.xp-Lv.xp)*100):100;lastMood=moodOf(p);
+  $('#s-home').innerHTML=`${topbar()}
+  <div class="chips"><button class="chip c-yel" data-act="wheel">🎡 Roda Hadiah <small>(Spin)</small>${spinReady()?'<b class="dot"></b>':''}</button><button class="chip c-mint" data-act="missions">📋 Misi Harian <small>(Missions)</small>${claimable()?'<b class="dot"></b>':''}</button></div>
+  <div class="card petcard" style="--pc:${P.bg}">
+    <div class="pname"><span class="nm">${P.full} <small>(${P.en})</small></span><span class="lvl">${Lv.e} ${Lv.n}</span></div>
+    <div class="xp"><i style="width:${prog}%"></i><span>${nx?`XP ${p.xp} / ${nx.xp} → ${nx.e} ${nx.n}`:'MAX! LEGEND 👑'}</span></div>
+    <div class="bars">${bar('b-hunger','🍗','Kenyang','Hunger',p.hunger,'#FFB443')}${bar('b-happy','😊','Gembira','Happy',p.happy,'#FF6FAE')}${bar('b-health','💚','Sihat','Health',p.health,'#22C99A')}</div>
+    <div class="stage">${S.pets.length>1?'<button class="arrow l" data-act="prevpet" aria-label="Sebelum">◀</button><button class="arrow r" data-act="nextpet" aria-label="Seterusnya">▶</button>':''}
+      <div class="bubble" id="bub">${speech(p)}</div>
+      <div class="petwrap" id="petwrap" style="--sc:${Lv.sc}">${petSVG(p.id,lastMood)}</div><div class="shadow"></div></div>
+    <div class="cute">Comel <small>(Cute)</small>: ${'💖'.repeat(P.cute)}</div>
+  </div>
+  <div class="actions">
+    <button class="btn act b-yel" data-act="feed"><span class="ae">🍽️</span>BAGI MAKAN<small>Feed</small></button>
+    <button class="btn act b-pink" data-act="play"><span class="ae">⚽</span>MAIN<small>Play</small></button>
+    <button class="btn act b-blue" data-act="bath"><span class="ae">🛁</span>MANDI<small>Bath</small></button>
+    <button class="btn act b-lav" data-act="quiz"><span class="ae">📚</span>BELAJAR<small>Learn</small></button>
+  </div>
+  <div class="card fact">💡 <b>Tahukah awak? <small>(Did you know?)</small></b><p>${P.fact[0]}</p><p class="en">${P.fact[1]}</p></div>`;
+  const pw=$('#petwrap');
+  pw.addEventListener('pointerdown',e=>{
+    SFX[P.snd]();burstAt(e.clientX,e.clientY,['💖','💕','✨','⭐'],7);
+    p.happy=clamp(p.happy+1);$('#bub').innerHTML=pick([P.cry,'Saya sayang awak! 💖 <small>(I love you)</small>','Hehe, geli! 😆 <small>(That tickles)</small>']);
+    pw.classList.remove('wig');void pw.offsetWidth;pw.classList.add('wig');live();save();
+  });
+};
+function live(){
+  if(curScreen!=='home'||!S.pets.length)return;const p=cur();
+  [['b-hunger','hunger'],['b-happy','happy'],['b-health','health']].forEach(([id,k])=>{const el=document.getElementById(id);if(el)el.style.width=p[k]+'%'});
+  const m=moodOf(p);if(m!==lastMood){lastMood=m;const pw=$('#petwrap');if(pw)pw.innerHTML=petSVG(p.id,m)}
+}
+function petFace(m,ms=1400){const p=cur(),pw=$('#petwrap');if(!pw)return;pw.innerHTML=petSVG(p.id,m);setTimeout(()=>{const w=$('#petwrap');if(w&&curScreen==='home')w.innerHTML=petSVG(p.id,moodOf(p))},ms)}
+
+/* ---------- XP & MISI ---------- */
+function addXP(n){
+  const p=cur(),P=PMAP[p.id],b=lvlOf(p.xp);p.xp+=n;const a=lvlOf(p.xp);
+  if(a>b){S.coins+=50;const Lv=LEVELS[a];save();
+    setTimeout(()=>{SFX.yay();confetti(180)},300);
+    openModal(`<div class="lvbig">NAIK LEVEL! 🎉</div><div class="mpet" style="transform:scale(${Lv.sc})">${petSVG(p.id)}</div>
+    <div class="mt">${P.name} sekarang ${Lv.e} ${Lv.n}!<small>${P.name} is now ${Lv.n}! Dia makin besar!</small></div>
+    <p class="msub">+50 🪙 &nbsp; 🔓 Slot haiwan baru dibuka! Beli kawan baru di Kedai.</p>
+    <button class="btn rainbow wide" data-act="close">YEAY! 🥳<small>Hooray!</small></button>`);
+  }
+}
+function mission(k){S.m[k]++;const M=MISSIONS.find(m=>m.k===k);if(M&&S.m[k]===M.n)setTimeout(()=>toast('🎯 Misi siap! Tuntut hadiah di Misi Harian 🎁'),1200)}
+const missionsHTML=()=>`<div class="mt">📋 Misi Harian<small>Daily missions — reset setiap hari</small></div>${MISSIONS.map(m=>{const v=Math.min(S.m[m.k],m.n),done=v>=m.n,cl=S.m.claimed.includes(m.k);
+  return `<div class="mis"><span class="me">${m.e}</span><div class="mi"><b>${m.t}</b><small>${m.en}</small><div class="mbar"><i style="width:${v/m.n*100}%"></i></div><small>${v} / ${m.n}</small></div>${cl?'<span class="mdone">✅</span>':`<button class="btn sm ${done?'b-yel':'b-ghost'}" data-act="claim" data-v="${m.k}" ${done?'':'disabled'}>${done?'Tuntut 🎁':'⏳'}</button>`}</div>`}).join('')}<p class="msub">Hadiah setiap misi: +30 🪙 +1 ⭐</p>`;
+
+/* ---------- RODA ---------- */
+function wheelSVG(){
+  const c=150,r=146;
+  return `<svg viewBox="0 0 300 300">${WHEEL.map((w,i)=>{const a0=(i*45-90)*Math.PI/180,a1=((i+1)*45-90)*Math.PI/180;
+    return `<path d="M${c} ${c} L${c+r*Math.cos(a0)} ${c+r*Math.sin(a0)} A${r} ${r} 0 0 1 ${c+r*Math.cos(a1)} ${c+r*Math.sin(a1)}Z" fill="${w.c}" stroke="#fff" stroke-width="4"/><g transform="rotate(${i*45+22.5} ${c} ${c})"><text x="${c}" y="52" text-anchor="middle" font-size="28">${w.e}</text><text x="${c}" y="82" text-anchor="middle" font-size="20" font-weight="800" fill="#fff" font-family="Baloo 2,sans-serif">${w.l}</text></g>`}).join('')}</svg>`;
+}
+
+/* ---------- KUIZ ---------- */
+const Q={list:[],i:0,score:0,first:true,timer:0,left:30,busy:false};
+R.quiz=()=>{};
+function showQ(){
+  const q=QS[Q.list[Q.i]],[bm,en]=q[1].split('|');Q.first=true;Q.busy=false;
+  $('#s-quiz').innerHTML=`<div class="qtop"><button class="pill" data-act="qHome">✖ Keluar</button><div class="dots">${Q.list.map((_,j)=>`<i class="${j<Q.i?'ok':j===Q.i?'now':''}"></i>`).join('')}</div><div class="pill">⭐ ${S.stars}</div></div>
+  <div class="qcard"><div class="qpic">${q[0]}</div><div class="qq">${bm}</div><div class="qen">${en}</div><div class="tbar"><i id="tb"></i></div><div class="qmsg" id="qmsg">Pilih jawapan! 👇 <small>(Choose an answer)</small></div></div>
+  <div class="qopts" id="qopts">${shuffle([0,1,2]).map(k=>`<button class="qbtn" data-act="qAns" data-v="${k}"><span>${q[2][k][0]}</span>${q[2][k][1]}</button>`).join('')}</div><div id="qnext"></div>`;
+  Q.left=30;clearInterval(Q.timer);
+  Q.timer=setInterval(()=>{Q.left-=.25;const t=$('#tb');if(t)t.style.width=Math.max(0,Q.left/30*100)+'%';if(Q.left<=0){clearInterval(Q.timer);timeUp()}},250);
+}
+function lockQ(){document.querySelectorAll('.qbtn').forEach(b=>{b.disabled=true;if(b.dataset.v==='0')b.classList.add('right')})}
+function nextBtn(){const last=Q.i>=Q.list.length-1;$('#qnext').innerHTML=`<button class="btn b-mint wide" data-act="qNext">${last?'Lihat Keputusan 🏆':'Soalan Seterusnya ➜'}<small>${last?'See results':'Next question'}</small></button>`}
+function timeUp(){
+  if(Q.busy)return;Q.busy=true;const q=QS[Q.list[Q.i]];lockQ();SFX.soft();
+  $('#qmsg').innerHTML=`Masa tamat, takpe! 😊 <small>(Time’s up, it’s okay!)</small><p>Jawapannya: <b>${q[2][0][1]}</b>. ${q[3]}</p>`;nextBtn();
+}
+function quizEnd(){
+  clearInterval(Q.timer);const p=cur();
+  if(Q.score>=3){confetti(200);SFX.yay()}else SFX.ding();
+  $('#s-quiz').innerHTML=`<div class="qcard"><div class="lvbig">${Q.score>=4?'HEBATNYA! 🏆':Q.score>=2?'BAGUS! 🌟':'TERUSKAN USAHA! 💪'}</div>
+  <div class="mpet">${petSVG(p.id,'happy')}</div>
+  <div class="mt">Betul kali pertama: ${Q.score} / ${Q.list.length}<small>First-try correct answers</small></div>
+  <p class="msub">${'⭐'.repeat(Q.score)||'💖'} Awak dah belajar banyak hari ini! <small>(You learned a lot today!)</small></p>
+  <div class="btnrow"><button class="btn b-lav" data-act="quiz">🔁 Main Lagi<small>Play again</small></button><button class="btn b-pink" data-act="go" data-v="home">🏠 Rumah<small>Home</small></button></div></div>`;
+}
+
+/* ---------- KEDAI ---------- */
+let shopTab='pet';
+R.shop=()=>{
+  const slots=slotCount(),own=S.pets.length;let body='';
+  if(shopTab==='pet'){
+    body=`<div class="note">🏠 Slot haiwan: <b>${own} / ${slots}</b> — Naik level haiwan untuk buka slot baru! <small>(Level up to unlock more pets)</small></div><div class="grid">${PETS.map(P=>{
+      const has=S.pets.some(x=>x.id===P.id);let btn;
+      if(has)btn='<div class="pc-on">✓ Dah ada!</div>';
+      else if(own>=slots)btn='<button class="btn b-ghost sm" disabled>🔒 Naik level dulu<small>Level up first</small></button>';
+      else btn=`<button class="btn ${S.coins>=P.price?'b-mint':'b-ghost'} sm" data-act="buyPet" data-v="${P.id}" ${S.coins>=P.price?'':'disabled'}>${S.coins>=P.price?'Beli 🛒':'Tak cukup 🪙'}<small>${P.price} syiling</small></button>`;
+      return `<div class="pcard" style="--pc:${P.color};--bg:${P.bg}"><div class="pc-art">${petSVG(P.id)}</div><div class="pc-name">${P.full}<small>${P.en}</small></div><div>${'💖'.repeat(P.cute)}</div><div class="price">🪙 ${P.price}</div>${btn}</div>`}).join('')}</div>`;
+  }else{
+    body=`<div class="note">🍱 Makanan untuk haiwan awak <small>(Pet food)</small></div><div class="grid">${FOOD_IDS.map(f=>{const F=FOODS[f];
+      return `<div class="pcard" style="--pc:#FFD45C;--bg:#FFF7D6"><div class="fstock">${F.e}</div><div class="pc-name">${F.n}<small>${F.en}</small></div><div>Ada: <b>${S.food[f]||0}</b></div>
+      <div class="fbtns"><button class="btn b-yel" data-act="buyFood" data-v="${f}|1" ${S.coins>=10?'':'disabled'}>+1<small>10 🪙</small></button><button class="btn b-orange" data-act="buyFood" data-v="${f}|5" ${S.coins>=40?'':'disabled'}>+5<small>40 🪙</small></button></div></div>`}).join('')}</div>`;
+  }
+  $('#s-shop').innerHTML=`${topbar()}<div class="ttl">🏪 Kedai Haiwan<small>Pet Shop</small></div><div class="tabs"><button class="tab ${shopTab==='pet'?'on':''}" data-act="stab" data-v="pet">🐾 Haiwan<small> Pets</small></button><button class="tab ${shopTab==='food'?'on':''}" data-act="stab" data-v="food">🍎 Makanan<small> Food</small></button></div>${body}`;
+};
+
+/* ---------- KOLEKSI ---------- */
+R.col=()=>{
+  $('#s-col').innerHTML=`${topbar()}<div class="ttl">🃏 Koleksi Saya<small>My pet collection — ${S.pets.length} / ${PETS.length}</small></div><div class="grid">${PETS.map(P=>{
+    const p=S.pets.find(x=>x.id===P.id);
+    if(!p)return `<div class="pcard" style="--pc:#D9CCF5;--bg:#F3EEFF"><div class="pc-top"><span>🔒</span><span>???</span></div><div class="pc-art locked">${petSVG(P.id)}</div><div class="pc-name">???<small>Beli di Kedai · ${P.price} 🪙</small></div></div>`;
+    const Lv=LEVELS[lvlOf(p.xp)],act=p.id===cur().id;
+    return `<div class="pcard ${act?'act':''}" style="--pc:${P.color};--bg:${P.bg}"><div class="pc-top"><span>${Lv.e} ${Lv.n}</span><span>${'💖'.repeat(P.cute)}</span></div><div class="pc-art">${petSVG(P.id,moodOf(p))}</div><div class="pc-name">${P.full}<small>${P.en} · suka ${FOODS[P.food].e} ${FOODS[P.food].n}</small></div>
+    <div class="minibars"><span>🍗 Kenyang</span><div class="track"><i style="width:${p.hunger}%;background:#FFB443"></i></div><span>😊 Gembira</span><div class="track"><i style="width:${p.happy}%;background:#FF6FAE"></i></div><span>💚 Sihat</span><div class="track"><i style="width:${p.health}%;background:#22C99A"></i></div></div>
+    <div class="pc-fact">💡 ${P.fact[0]}<br><i>${P.fact[1]}</i></div>${act?'<div class="pc-on">⭐ Sedang main</div>':`<button class="btn b-pink sm" data-act="select" data-v="${P.id}">Main dengan dia<small>Play with me</small></button>`}</div>`}).join('')}</div>`;
+};
+
+/* ---------- ALBUM ---------- */
+R.album=()=>{
+  const keys=Object.keys(STK);
+  $('#s-album').innerHTML=`${topbar()}<div class="ttl">📒 Album Sticker<small>Sticker album — ${S.stickers.length} / ${keys.length}</small></div>
+  <div class="note">Jawab kuiz betul & bela haiwan untuk kumpul sticker! <small>(Answer quizzes to collect stickers)</small></div>
+  <div class="sgrid">${keys.map((k,i)=>{const s=STK[k],on=S.stickers.includes(k);return on?`<div class="stk on" style="--r:${(i%3-1)*3}deg"><span>${s[0]}</span><b>${s[1]}</b><small>${s[2]}</small></div>`:`<div class="stk"><span>❓</span><b>???</b><small>Belum dapat</small></div>`}).join('')}</div>`;
+};
+
+/* ---------- PAPAN BINTANG ---------- */
+R.board=()=>{
+  const rows=BOTS.map(b=>({n:b[0],a:b[1],s:b[2],me:false})).concat([{n:S.player.name,a:S.player.avatar,s:S.stars,me:true}]).sort((a,b)=>b.s-a.s||(b.me?1:-1));
+  const md=['🥇','🥈','🥉'];
+  $('#s-board').innerHTML=`${topbar()}<div class="ttl">🏆 Bintang Pandai<small>Smart Stars leaderboard</small></div>
+  <div class="note">Jawab kuiz betul untuk dapat ⭐! <small>(Pemain lain ialah pemain contoh 🤖)</small></div>
+  ${rows.map((r,i)=>`<div class="rank ${r.me?'me':''}"><span class="md">${md[i]||i+1}</span><span class="av">${r.a}</span><span class="rn">${esc(r.n)}${r.me?' (Saya)':''}</span><span>⭐ ${r.s}</span></div>`).join('')}`;
+};
+
+/* ================= TINDAKAN ================= */
+const ACT={
+  start(){ac();SFX.yay();if(S&&S.player&&S.pets.length)go('home');else if(S&&S.player)go('pick');else go('avatar')},
+  newgame(){openModal(`<div class="mt">🔄 Main Baru?<small>Start a new game?</small></div><p class="msub">Semua haiwan dan syiling akan hilang. Pasti?</p><div class="btnrow"><button class="btn b-ghost" data-act="close">Tak<small>No</small></button><button class="btn b-pink" data-act="reset">Ya, mula baru<small>Yes</small></button></div>`)},
+  reset(){S=null;try{localStorage.removeItem(KEY)}catch(e){}AV.name='';$('#modal').classList.remove('on');mClose=null;mQueue=[];go('avatar')},
+  gender(v){AV.name=$('#nm').value;AV.g=v;AV.a=AVATARS[v][0];SFX.pop();R.avatar()},
+  ava(v){AV.name=$('#nm').value;AV.a=v;SFX.pop();R.avatar()},
+  avaNext(){const n=$('#nm').value.trim();if(!n){const i=$('#nm');i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake');SFX.soft();toast('Tulis nama dulu ya! ✏️');return}
+    S=S||fresh();S.player={name:n.slice(0,12),avatar:AV.a};save();SFX.ding();go(S.pets.length?'home':'pick')},
+  adoptAsk(id){const P=PMAP[id];SFX[P.snd]();
+    openModal(`<div class="mt">Ambil ${P.full}?<small>Adopt ${P.name} the ${P.en}?</small></div><div class="mpet">${petSVG(id)}</div><p class="msub">💡 ${P.fact[0]}<br><small>${P.fact[1]}</small></p><p class="msub">Makanan kegemaran: ${FOODS[P.food].e} ${FOODS[P.food].n}</p><div class="btnrow"><button class="btn b-ghost" data-act="close">Tengok lain<small>Look again</small></button><button class="btn rainbow" data-act="adoptYes" data-v="${id}">YA! 💖<small>Yes!</small></button></div>`)},
+  adoptYes(id){S.pets=[newPet(id)];S.active=id;sticker(id);save();mQueue=[];$('#modal').classList.remove('on');mClose=null;go('home');confetti(200);SFX.yay();setTimeout(()=>SFX[PMAP[id].snd](),600);toast(`🎉 ${PMAP[id].full} kawan baru awak!`)},
+  go(v){SFX.pop();go(v)},
+  close(){SFX.pop();closeModal()},
+  sound(v,b){soundOn=!soundOn;if(S){S.sound=soundOn;save()}b.textContent=soundOn?'🔊':'🔇';SFX.pop()},
+  prevpet(){const i=S.pets.findIndex(p=>p.id===cur().id);S.active=S.pets[(i-1+S.pets.length)%S.pets.length].id;save();SFX.pop();R.home()},
+  nextpet(){const i=S.pets.findIndex(p=>p.id===cur().id);S.active=S.pets[(i+1)%S.pets.length].id;save();SFX.pop();R.home()},
+  select(id){S.active=id;save();SFX[PMAP[id].snd]();go('home')},
+  stab(v){shopTab=v;SFX.pop();R.shop()},
+
+  feed(){const p=cur(),P=PMAP[p.id];
+    const opts=shuffle([P.food,pick(FOOD_IDS.filter(f=>f!==P.food)),pick(['gula','coklat'])]);
+    openModal(`<div class="mt">🍽️ Bagi Makan ${P.name}<small>Feed ${P.name}</small></div><p class="msub">${P.name} suka makan apa? Pilih yang betul! <small>(Pick the right food)</small></p>
+    <div class="foodrow">${opts.map(f=>{const F=FOODS[f];return `<button class="foodbtn" data-act="feedPick" data-v="${f}"><span class="fe">${F.e}</span>${F.n}<small>(${F.en})</small>${F.junk?'':`<em>x${S.food[f]||0}</em>`}</button>`}).join('')}</div>`)},
+  feedPick(f){const p=cur(),P=PMAP[p.id],F=FOODS[f];
+    if(f===P.food){
+      if((S.food[f]||0)<=0){setModal(`<div class="mt">Alamak! ${F.e} habis!<small>Out of ${F.en}!</small></div><p class="msub">Jom beli ${F.n} di Kedai. <small>(Buy more at the shop)</small></p><button class="btn b-mint wide" data-act="toShopFood">🏪 Pergi ke Kedai<small>Go to shop</small></button>`);SFX.soft();return}
+      S.food[f]--;p.hunger=clamp(p.hunger+30);p.happy=clamp(p.happy+8);p.health=clamp(p.health+5);
+      mission('feed');sticker(p.id);save();$('#modal').classList.remove('on');mClose=null;refresh();
+      SFX.ding();setTimeout(()=>SFX[P.snd](),300);petFace('eat');
+      const r=$('#petwrap').getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/3,['💖','😋','✨',F.e],10);
+      $('#bub').innerHTML='Sedapnya! 😋 Terima kasih! <small>(Yummy! Thank you!)</small>';addXP(15);
+    }else{
+      $('#modal').classList.remove('on');mClose=null;SFX.sad();petFace('sad',2200);
+      $('#bub').innerHTML=`Uwaa... saya tak makan ${F.e} 😢 <small>(I don’t eat that)</small>`;
+      setTimeout(()=>openModal(`<div class="mt">👩‍🏫 Cikgu Sains<small>Science teacher</small></div><div class="teacher"><div class="tchar">👩‍🏫</div><div class="tsay"><b>Oops! ${P.name} tak makan ${F.n} ${F.e}.</b>
+      ${F.junk?'<p>Gula-gula dan coklat tak baik untuk haiwan. Boleh sakit perut! 🤢</p><p class="en">Candy and chocolate are bad for pets.</p>':''}<p>${P.why}</p><p class="en">${P.whyEn}</p></div></div>
+      <button class="btn b-mint wide" data-act="close">OK, faham! 👍<small>Got it — try again!</small></button>`),900);
+    }},
+  toShopFood(){shopTab='food';$('#modal').classList.remove('on');mClose=null;go('shop')},
+
+  play(){
+    const p=cur(),goal=8;let caught=0,left=20,done=false,sp=0,tm=0;
+    openModal(`<div class="mt">⚽ Main Tangkap!<small>Catch the toys</small></div><p class="msub">Tekan ${goal} mainan sebelum masa tamat! <small>(Tap ${goal} toys)</small></p><div class="gbar"><span id="pcount">🎯 0 / ${goal}</span><span id="ptime">⏰ ${left}</span></div><div class="playarea" id="pa"><div class="pa-pet">${petSVG(p.id)}</div></div>`,{onClose:()=>{clearInterval(sp);clearInterval(tm)}});
+    const pa=$('#pa'),toys=['⚽','🎾','🎈','⭐','🧸','🏀','🧶','🍭'];
+    const end=win=>{if(done)return;done=true;clearInterval(sp);clearInterval(tm);
+      const coins=caught*2+(win?10:0);p.happy=clamp(p.happy+10+caught*3);S.coins+=coins;save();
+      if(win){confetti(160);SFX.yay()}else SFX.ding();setTimeout(()=>SFX[PMAP[p.id].snd](),500);
+      setModal(`<div class="lvbig">${win?'HEBAT! 🎉':'BAGUS! 👏'}</div><div class="mpet">${petSVG(p.id)}</div><div class="mt">Awak tangkap ${caught} mainan!<small>You caught ${caught} toys</small></div><p class="msub">+${coins} 🪙 &nbsp; 😊 ${PMAP[p.id].name} sangat gembira!</p><button class="btn b-pink wide" data-act="close">Yeay! 💖<small>Done</small></button>`);
+      addXP(10)};
+    sp=setInterval(()=>{const t=document.createElement('button');t.className='toy';t.textContent=pick(toys);t.setAttribute('aria-label','mainan');
+      t.style.left=(4+Math.random()*72)+'%';t.style.top=(4+Math.random()*50)+'%';
+      t.addEventListener('pointerdown',e=>{e.preventDefault();if(t.dataset.got||done)return;t.dataset.got=1;caught++;SFX.pop();burstAt(e.clientX,e.clientY,['✨','💖','⭐'],5);t.classList.add('got');setTimeout(()=>t.remove(),260);
+        const c=$('#pcount');if(c)c.textContent=`🎯 ${caught} / ${goal}`;if(caught>=goal)end(true)});
+      pa.appendChild(t);setTimeout(()=>{if(!t.dataset.got)t.remove()},1700)},650);
+    tm=setInterval(()=>{left--;const el=$('#ptime');if(el)el.textContent='⏰ '+left;if(left<=0)end(false)},1000);
+  },
+
+  bath(){
+    const p=cur(),spots=[[32,34],[64,30],[46,56],[70,62],[26,66],[54,80]];let left=spots.length,last=0,done=false;
+    openModal(`<div class="mt">🛁 Masa Mandi!<small>Bath time</small></div><p class="msub">Gosok kotoran dengan jari! 🧽 <small>(Rub off the dirt)</small></p><div class="batharea" id="ba"><div class="shower">🚿</div><div class="bpet">${petSVG(p.id)}</div>${spots.map(s=>`<span class="dirt" data-hp="3" style="left:${s[0]}%;top:${s[1]}%"></span>`).join('')}</div><div class="gbar"><span id="bleft">🟤 ${left} lagi <small>(left)</small></span></div>`);
+    const ba=$('#ba');
+    const rub=e=>{if(done)return;const el=document.elementFromPoint(e.clientX,e.clientY);if(!el||!el.classList.contains('dirt'))return;
+      const now=Date.now();if(now-last<90)return;last=now;let hp=+el.dataset.hp;if(hp<=0)return;hp--;el.dataset.hp=hp;el.style.opacity=.3+hp*.23;
+      burstAt(e.clientX,e.clientY,['🫧','🫧','✨'],3);SFX.bubble();
+      if(hp===0){el.classList.add('gone');left--;$('#bleft').innerHTML=left?`🟤 ${left} lagi <small>(left)</small>`:'✨ Bersih! <small>(Clean!)</small>';
+        if(!left){done=true;p.clean=100;p.health=clamp(p.health+20);p.happy=clamp(p.happy+10);mission('bath');save();
+          SFX.ding();confetti(100);setTimeout(()=>SFX[PMAP[p.id].snd](),400);
+          setTimeout(()=>{setModal(`<div class="lvbig">WANGINYA! 🌸</div><div class="mpet">${petSVG(p.id)}</div><div class="mt">${PMAP[p.id].name} dah bersih!<small>All clean and sparkly ✨</small></div><p class="msub">💚 Sihat +20 &nbsp; 😊 Gembira +10</p><p class="msub">💡 Haiwan yang bersih tidak mudah sakit. <small>(Clean pets stay healthy)</small></p><button class="btn b-blue wide" data-act="close">Siap! 🛁<small>Done</small></button>`);addXP(10)},700)}}};
+    ba.addEventListener('pointerdown',e=>{e.preventDefault();try{ba.setPointerCapture(e.pointerId)}catch(x){}rub(e)});
+    ba.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!e.buttons)return;rub(e)});
+  },
+
+  quiz(){Q.list=shuffle(QS.map((_,i)=>i)).slice(0,5);Q.i=0;Q.score=0;SFX.ding();go('quiz');showQ()},
+  qAns(v,b){if(Q.busy)return;const q=QS[Q.list[Q.i]];
+    if(v==='0'){Q.busy=true;clearInterval(Q.timer);lockQ();const p=cur();
+      if(Q.first){S.coins+=20;S.stars++;Q.score++}else S.coins+=5;
+      p.happy=clamp(p.happy+10);mission('quiz');sticker(q[4]);save();SFX.yay();confetti(150);
+      const r=b.getBoundingClientRect();burstAt(r.left+r.width/2,r.top+r.height/2,['⭐','💖','🌟'],10);
+      $('#qmsg').innerHTML=`<span class="good">PANDAI NYA! 🎉</span>${Q.first?'+20 🪙 +1 ⭐':'+5 🪙'} <small>(Great job!)</small><p>💡 ${q[3]}</p>`;nextBtn();addXP(10);
+    }else{b.disabled=true;b.classList.add('wrong');Q.first=false;SFX.soft();
+      $('#qmsg').innerHTML='Cuba lagi, awak boleh! 💪 <small>(Try again, you can do it!)</small>'}},
+  qNext(){SFX.pop();Q.i++;if(Q.i<Q.list.length)showQ();else quizEnd()},
+  qHome(){clearInterval(Q.timer);SFX.pop();go('home')},
+
+  buyPet(id){const P=PMAP[id];if(S.coins<P.price||S.pets.length>=slotCount()||S.pets.some(p=>p.id===id))return;
+    S.coins-=P.price;S.pets.push(newPet(id));S.active=id;sticker(id);save();SFX.coin();setTimeout(()=>{SFX.yay();SFX[P.snd]()},250);confetti(200);R.shop();
+    openModal(`<div class="lvbig">YEAY! 🎉</div><div class="mpet">${petSVG(id)}</div><div class="mt">${P.full} jadi kawan baru awak!<small>${P.name} is your new friend!</small></div><p class="msub">💡 ${P.fact[0]}</p><button class="btn rainbow wide" data-act="toHome">Jom main! ➜<small>Let’s play</small></button>`)},
+  toHome(){$('#modal').classList.remove('on');mClose=null;mQueue=[];go('home')},
+  buyFood(v){const [f,n]=v.split('|'),cost=n==='5'?40:10;if(S.coins<cost)return;S.coins-=cost;S.food[f]=(S.food[f]||0)+ +n;save();SFX.coin();toast(`🛒 +${n} ${FOODS[f].e} ${FOODS[f].n}`);R.shop()},
+
+  missions(){SFX.pop();openModal(missionsHTML())},
+  claim(k){const M=MISSIONS.find(m=>m.k===k);if(!M||S.m[k]<M.n||S.m.claimed.includes(k))return;S.m.claimed.push(k);S.coins+=30;S.stars++;save();SFX.coin();setTimeout(SFX.yay,200);confetti(140);setModal(missionsHTML())},
+
+  wheel(){SFX.pop();const ready=spinReady();
+    openModal(`<div class="mt">🎡 Roda Hadiah<small>Daily lucky wheel</small></div><div class="wheelbox"><div class="pointer">▼</div><div class="wheel" id="wheel" style="transform:rotate(${S.rot}deg)">${wheelSVG()}</div><div class="hub">🎁</div></div><div class="wres" id="wres">${ready?'Satu pusingan percuma setiap hari!':'Dah pusing hari ini. Datang esok! 🌙'}</div><button class="btn rainbow wide" id="spinb" data-act="spin" ${ready?'':'disabled'}>PUSING! 🌀<small>Spin</small></button>`)},
+  spin(v,b){if(!spinReady())return;S.spin=today();b.disabled=true;const idx=rand(8);
+    const want=(360-(idx*45+22.5)+360)%360,curr=((S.rot%360)+360)%360;S.rot+=360*5+((want-curr+360)%360);save();
+    const w=$('#wheel');w.style.transition=RM?'none':'transform 4.2s cubic-bezier(.15,.75,.2,1)';w.style.transform=`rotate(${S.rot}deg)`;
+    for(let i=0;i<22;i++)SFX.tick(4*(1-Math.pow(1-i/22,1.8)));
+    setTimeout(()=>{const msg=WHEEL[idx].f();save();SFX.yay();confetti(200);const r=$('#wres');if(r)r.textContent='🎉 Tahniah! '+msg;
+      const sb=$('#spinb');if(sb){sb.innerHTML='Datang esok lagi! 🌙<small>Come back tomorrow</small>'}},RM?300:4400)}
+};
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f)f(b.dataset.v,b,e)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nm')ACT.avaNext()});
+
+/* ================= MULA ================= */
+if(S){ensureDay();S.pets.forEach(tick);save()}
+setInterval(()=>{if(!S||!S.pets.length)return;S.pets.forEach(tick);save();live()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S&&S.pets.length){S.pets.forEach(tick);live()}});
+go('splash');
+}
+</script>
+</body>
+</html>
